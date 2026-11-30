@@ -211,6 +211,7 @@
 @media(max-width:960px){:root{--hok-shell-pad:24px}.header .header-main,.site-header .header-in{min-height:72px!important}.header .header-logo img,.site-header .site-logo img{width:145px!important}.footer .footer-wrap{grid-template-columns:repeat(2,minmax(0,1fr))!important}.footer .footer-business{grid-column:1/-1}}
 @media(max-width:600px){:root{--hok-shell-pad:20px}.header .header-main,.site-header .header-in{min-height:66px!important}.header .header-logo img,.site-header .site-logo img{width:132px!important}.footer .footer-wrap{gap:24px 16px!important}.footer .footer-brand img{width:155px}}
 </style><style>.footer{background:#f7f7f7;border-top:1px solid #ddd;padding:65px 0 28px;color:#111}.footer-brand{display:block;margin-bottom:24px}.footer h4{font-size:12px;margin:0 0 12px}.footer p,.footer .foot-links{font-size:11px;line-height:1.9;margin:0 0 16px}.footer .foot-links{display:flex;flex-wrap:wrap;gap:8px 12px}.footer .copyright{font-size:10px;color:#777;margin-top:30px!important}.footer .foot-links span{display:inline-block}</style>
+<style id="hok-h09-image-fit">.product-shell .main-shot img{object-fit:contain!important}.product-shell #panel-detail>.detail-feature-image img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}.product-shell .editorial-frame{min-height:200px}</style>
 </head>
 <body>
 <header class="site-header"><div class="shell header-in">
@@ -289,7 +290,7 @@ function showImage(type){
  const images={main:item.main,hand:item.hand,box:item.box,cutout:item.cutout};
  mainImg.src=images[type]||item.main;
  mainImg.alt=item.name+' '+({main:'제품 대표 이미지',hand:'손에 든 향수 제품컷',box:'박스와 함께 있는 향수 제품컷',cutout:'제품 누끼컷'}[type]||'제품 이미지');
- document.querySelectorAll('.thumb').forEach(b=>b.classList.toggle('active',b.dataset.image===type));
+ document.querySelectorAll('.thumb').forEach(b=>{const active=b.dataset.image===type;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
 }
 document.querySelectorAll('.thumb').forEach(b=>b.addEventListener('click',()=>showImage(b.dataset.image)));
 showImage('main');
@@ -390,20 +391,20 @@ if(publishedDetails[item.id]){
    const doc=frame.contentDocument,root=doc.documentElement,body=doc.body;
    root.style.overflow='hidden';body.style.overflow='hidden';
    root.style.width='100%';body.style.width='100%';
-   const resize=()=>{const height=Math.max(body.scrollHeight,root.scrollHeight,600);frame.style.height=(height+8)+'px'};
+   let resizePending=false;const resize=()=>{if(resizePending||!frame.isConnected||!frame.getClientRects().length)return;resizePending=true;requestAnimationFrame(()=>{resizePending=false;if(!frame.getClientRects().length)return;const content=doc.querySelector('.magazine')||body;const height=Math.ceil(content.getBoundingClientRect().height);if(height>0&&Math.abs(frame.offsetHeight-height)>1)frame.style.height=height+'px'})};
    resize();
-   if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(resize);observer.observe(body);observer.observe(root)}
+   if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(resize);observer.observe(doc.querySelector('.magazine')||body)}
    doc.querySelectorAll('img').forEach(img=>img.addEventListener('load',resize,{passive:true}));
    window.addEventListener('resize',resize,{passive:true});
    requestAnimationFrame(resize);
-  }catch(e){frame.style.height='8500px'}
+  }catch(e){frame.style.height='600px';frame.removeAttribute('scrolling');frame.style.overflow='auto'}
  });
 }else{
  const el=document.createElement('div');el.className='default-detail';const h=document.createElement('h2');h.textContent=item.name+' 오드퍼퓸';const p=document.createElement('p');p.textContent='제품별 향의 구성과 인물 스토리를 정리하고 있습니다. 상세 콘텐츠가 확정되면 같은 레이아웃에 반영됩니다.';el.append(h,p);detail.appendChild(el);
 }
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
 document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));
-document.querySelectorAll('.tab-panel').forEach(p=>p.hidden=p.id!=='panel-'+btn.dataset.tab);
+document.querySelectorAll('.tab-panel').forEach(p=>p.hidden=p.id!=='panel-'+btn.dataset.tab);if(btn.dataset.tab==='detail')window.dispatchEvent(new Event('resize'));
 }));
 const related=document.getElementById('related-products');
 catalog.forEach(p=>{const a=document.createElement('a');a.href='product.html?id='+encodeURIComponent(p.id);if(p.id===item.id)a.setAttribute('aria-current','page');const visual=document.createElement('span');visual.className='collection-visual';const img=document.createElement('img');img.src=p.main;img.loading='lazy';img.alt=p.name+' 향수';const label=document.createElement('p');label.textContent=p.name+' 오드퍼퓸';const meta=document.createElement('small');meta.textContent='EAU DE PARFUM · 50 mL';visual.appendChild(img);a.append(visual,label,meta);related.appendChild(a)});
