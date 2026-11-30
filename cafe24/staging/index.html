@@ -1,7 +1,538 @@
 <!--@layout(/layout/basic/layout.html)-->
-<!-- H11 STAGING: merge with current skin before publishing. Product cards point to category pending product_no mapping. -->
-<div class="hok-content hok-home">
-<main>
+<!--@js(/layout/basic/js/main.js)-->
+<!--@css(/layout/basic/css/main.css)-->
+<!-- GitHub index.html source 46bf348e2e4b89a22b2b574812fe9ce0a0ae64b3; original product_listmain_1 settings retained. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600&display=swap');
+
+#hok-main{--ink:#0d0d0d;--muted:#777;--line:#d6d6d6;--paper:#fafafa;--pad:clamp(20px,4vw,76px)}
+#hok-main *{box-sizing:border-box}#hok-main{scroll-behavior:smooth}#hok-main{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}#hok-main a{color:inherit;text-decoration:none}#hok-main button{font:inherit}#hok-main a:focus-visible,#hok-main button:focus-visible{outline:2px solid #222;outline-offset:4px}#hok-main{max-width:1920px;margin:auto}#hok-main .foot-links a:hover{text-decoration:underline}#hok-main .logo-row{height:110px;display:grid;place-items:center}#hok-main .stack-logo{font-family:Georgia,serif;font-size:21px;letter-spacing:.07em;text-align:center;line-height:.95;font-weight:400}#hok-main .stack-logo span{display:block}#hok-main .mobile-toggle{display:none;border:0;background:none;font-size:26px;cursor:pointer}#hok-main .hero{padding:clamp(38px,5vw,90px) var(--pad) 70px}#hok-main .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}#hok-main .hero-word{font-size:clamp(110px,18.8vw,365px);line-height:.79;letter-spacing:-.097em;font-weight:400;margin:0 0 53px -0.035em}#hok-main .hero-emblem{font-family:Georgia,serif;font-size:clamp(18px,2.2vw,39px);letter-spacing:-.09em;margin-top:9px;white-space:nowrap}#hok-main .story-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.25fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}#hok-main .story-cell{min-height:245px;border-right:1px solid var(--line);padding:19px 21px;position:relative}#hok-main .story-cell:last-child{border-right:0}#hok-main .story-cell small{display:block;font-size:12px;font-weight:700}#hok-main .story-cell p{font-size:clamp(15px,1.35vw,20px);line-height:1.25;letter-spacing:-.045em;margin:0}#hok-main .story-cell .bottom{position:absolute;bottom:20px;left:21px}#hok-main .story-grid .big-count{font-size:75px;letter-spacing:-.08em;line-height:1}#hok-main .story-band{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.25fr;border-bottom:1px solid var(--line)}#hok-main .story-band>div{padding:14px 18px;border-right:1px solid var(--line);min-height:80px}#hok-main .story-band>div:last-child{border:0}#hok-main .story-band b{font-weight:500;font-size:22px}#hok-main .story-band em{font-style:normal;color:#888;font-size:12px;margin-left:12px}#hok-main .section{padding:95px var(--pad)}#hok-main .section-head{text-align:center;margin-bottom:44px}#hok-main .dash{display:block;width:20px;height:2px;background:#111;margin:0 auto 18px}#hok-main .section-head h2{font-size:clamp(28px,3vw,48px);font-weight:500;letter-spacing:-.06em;margin:0}#hok-main .section-head p{margin:7px 0;color:#888;font-size:13px}#hok-main .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}#hok-main .product{min-width:0}#hok-main .visual{aspect-ratio:1/1.08;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}#hok-main .blue{background:radial-gradient(ellipse at 65% 43%,#4279ae,#073465 65%,#02142c)}#hok-main .lavender{background:radial-gradient(ellipse at 58% 46%,#d3c0dc,#a28ab5 65%,#80718c)}#hok-main .orange{background:radial-gradient(ellipse at 63% 38%,#f7b260,#bb4d20 70%,#57251c)}#hok-main .bottle{position:relative;width:27%;height:40%;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.55) 30%,rgba(255,255,255,.1) 78%,rgba(255,255,255,.33));border:2px solid rgba(255,255,255,.55);border-radius:6px 6px 11px 11px;box-shadow:15px 18px 35px #0004, inset 0 -10px 14px #fff4;margin-top:19%}#hok-main .bottle:before{content:"";position:absolute;width:70%;height:51%;background:linear-gradient(90deg,#090909,#313131 55%,#060606);left:15%;bottom:96%;border-radius:4px 4px 0 0;box-shadow:7px 3px 9px #0005}#hok-main .bottle:after{content:"HEROES OF KOREA\\A\\A ARCHIVED IN SCENT\\A\\A EAU DE PARFUM";white-space:pre;position:absolute;left:-2%;width:104%;top:27%;height:58%;background:#efefed;color:#282828;display:flex;align-items:center;justify-content:center;text-align:center;font:clamp(5px,.8vw,12px)/1.5 Georgia,serif;padding-top:10%}#hok-main .product-meta{display:flex;justify-content:space-between;gap:12px;padding-top:14px;font-size:14px}#hok-main .product-meta span{color:#888;font-size:12px}#hok-main .product-note{font-size:12px;color:#888;margin-top:5px}#hok-main .section-foot{text-align:center;margin-top:46px}#hok-main .outline{border:1px solid #1a1a1a;padding:13px 28px;display:inline-block;font-size:12px;transition:.2s}#hok-main .outline:hover{background:#111;color:#fff}#hok-main .feature{background:#e9e9e9;display:grid;grid-template-columns:1fr 1fr;min-height:450px}#hok-main .feature-copy{padding:clamp(32px,6vw,100px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}#hok-main .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase}#hok-main .feature h2{font-size:clamp(40px,5.6vw,95px);font-weight:400;letter-spacing:-.08em;line-height:.97;margin:28px 0}#hok-main .feature p{font-size:14px;line-height:1.9;color:#555}#hok-main .feature-art{background:#202020;color:#fff;display:flex;align-items:center;justify-content:center;min-height:450px}#hok-main .feature-art div{font-family:Georgia,serif;font-size:clamp(45px,6vw,110px);line-height:.9;text-align:center;letter-spacing:-.09em}#hok-main .journal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}#hok-main .journal-card{border-top:1px solid #111;padding:17px 0 55px}#hok-main .journal-card small{color:#888}#hok-main .journal-card h3{font-size:18px;font-weight:500;margin:22px 0}#hok-main .foot-links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:48px}#hok-main .placeholder{font-size:11px;color:#a0a0a0;margin-top:5px}
+@media(max-width:960px){#hok-main .logo-row{height:79px}#hok-main .mobile-toggle{display:block}#hok-main .hero-word{font-size:20vw;margin-bottom:34px}#hok-main .hero-emblem{font-size:18px}#hok-main .story-grid,#hok-main .story-band{grid-template-columns:repeat(2,1fr)}#hok-main .story-cell:nth-child(2){border-right:0}#hok-main .story-cell{min-height:180px;border-bottom:1px solid var(--line)}#hok-main .story-band>div:nth-child(2){border-right:0}}
+@media(max-width:600px){#hok-main .hero{padding:56px var(--pad) 40px}#hok-main .hero-top{display:block}#hok-main .hero-word{font-size:21vw;margin-bottom:20px}#hok-main .hero-emblem{margin-bottom:25px;text-align:right}#hok-main .story-cell{padding:15px;min-height:155px}#hok-main .story-cell p{font-size:13px}#hok-main .story-cell .bottom{left:15px;bottom:15px}#hok-main .story-band b{font-size:16px}#hok-main .section{padding:68px var(--pad)}#hok-main .products{grid-template-columns:repeat(2,1fr);gap:24px 12px}#hok-main .products .product:last-child{display:none}#hok-main .product-meta{font-size:12px}#hok-main .feature{grid-template-columns:1fr}#hok-main .feature-art{min-height:270px}#hok-main .journal{grid-template-columns:1fr}#hok-main .journal-card{padding-bottom:20px}#hok-main .foot-links{gap:12px}}
+#hok-main .hero-emblem img{width:clamp(150px,17vw,300px);height:auto;display:block}#hok-main .feature-logo{width:min(36vw,390px);height:auto;filter:invert(1)}@media(max-width:600px){#hok-main .hero-emblem img{width:165px;margin-left:auto}#hok-main .feature-logo{width:65vw}}
+/* 2026-11-08: official left-aligned header, six real product images, editorial hero */
+#hok-main .logo-row{display:none!important}
+
+
+
+
+
+
+#hok-main .story-grid{grid-template-columns:1.15fr .7fr .7fr 1.22fr}
+#hok-main .story-cell{min-height:370px}
+#hok-main .story-photo{padding:0;overflow:hidden;min-height:370px}
+#hok-main .story-photo img{width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:cover;object-position:center}
+#hok-main .photo-story{position:absolute;bottom:18px;left:18px;font-size:11px;letter-spacing:.05em;background:#ffffffd9;padding:8px 11px}
+#hok-main .story-band{grid-template-columns:1.15fr .7fr .7fr 1.22fr}
+#hok-main .story-mark{display:flex;align-items:center;justify-content:center}
+#hok-main .story-mark img{width:130px;max-width:65%;height:auto;transform:rotate(-90deg)}
+#hok-main .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:35px 22px}
+#hok-main .visual{aspect-ratio:1/1;display:block;background:#ececec}
+#hok-main .visual img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s ease}
+#hok-main .product:hover .visual img{transform:scale(1.035)}
+#hok-main .product-meta{align-items:center}
+@media(max-width:1100px){}
+@media(max-width:960px){#hok-main .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#hok-main .story-cell{min-height:240px}#hok-main .story-photo{min-height:280px;border-right:0}#hok-main .story-band{grid-template-columns:repeat(2,1fr)}#hok-main .story-band>div{border-bottom:1px solid var(--line)}}
+@media(max-width:600px){#hok-main .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#hok-main .story-cell{min-height:175px}#hok-main .story-photo{min-height:235px}#hok-main .story-photo img{object-position:center}#hok-main .story-mark img{width:95px}#hok-main .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 12px}#hok-main .products .product:last-child{display:block}#hok-main .product-meta{flex-wrap:wrap;gap:4px}#hok-main .hero{padding-top:42px}}
+
+/* Editorial hero refinement — authentic supplied symbol */
+#hok-main .hero{padding-top:clamp(44px,5.3vw,92px)}
+#hok-main .hero-top{align-items:start}
+#hok-main .hero-word{font-weight:400;letter-spacing:-.095em;margin-bottom:clamp(40px,5.2vw,86px)}
+#hok-main .hero-emblem{margin-top:8px}
+#hok-main .story-grid{grid-template-columns:1.15fr .72fr .72fr 1.22fr}
+#hok-main .story-cell{min-height:410px;padding:24px 25px}
+#hok-main .hero-identity{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+#hok-main .hero-identity small{font-size:12px;line-height:1.3;letter-spacing:-.025em}
+#hok-main .hero-symbol{display:block;width:clamp(110px,12vw,190px);max-height:230px;height:auto;object-fit:contain;align-self:center;margin:20px auto 5px}
+#hok-main .story-cell p{font-size:clamp(14px,1.12vw,19px);line-height:1.34;letter-spacing:-.042em}
+#hok-main .story-cell.story-photo{padding:0;min-height:410px}
+#hok-main .story-photo img{object-position:center 52%}
+#hok-main .photo-story{font-size:11px;background:#fafafae8}
+#hok-main .story-band{grid-template-columns:1.15fr .72fr .72fr 1.22fr}
+#hok-main .story-band>div{min-height:82px}
+#hok-main .story-mark{justify-content:flex-start;padding-left:25px!important}
+#hok-main .story-mark span{font-size:11px;line-height:1.5}
+#hok-main .story-mark strong{font-size:10px;font-weight:400;color:#858585}
+#hok-main .story-band b{font-size:clamp(17px,1.5vw,25px)}
+@media(max-width:960px){#hok-main .story-grid,#hok-main .story-band{grid-template-columns:repeat(2,minmax(0,1fr))}#hok-main .story-cell,#hok-main .story-cell.story-photo{min-height:295px}#hok-main .hero-symbol{width:125px;max-height:150px}#hok-main .story-cell p{font-size:16px}}
+@media(max-width:600px){#hok-main .hero{padding-top:36px}#hok-main .hero-word{margin-bottom:26px}#hok-main .story-cell{padding:16px 13px;min-height:230px}#hok-main .story-cell.story-photo{min-height:250px}#hok-main .hero-symbol{width:95px;max-height:115px;margin:15px auto 0}#hok-main .story-cell p{font-size:13px;line-height:1.35}#hok-main .story-mark{padding-left:13px!important}#hok-main .story-band>div{min-height:60px}}
+
+/* Full-width editorial rules and page-wide layout */
+#hok-main,#hok-main{width:100%;min-width:320px;overflow-x:clip}
+#hok-main{max-width:none;width:100%;margin:0}
+
+#hok-main .hero{width:100%}
+#hok-main .story-grid,#hok-main .story-band{position:relative;border-top:0;border-bottom:0}
+#hok-main .story-grid:before,#hok-main .story-grid:after,#hok-main .story-band:after{content:"";position:absolute;left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));height:1px;background:var(--line);pointer-events:none;z-index:1}
+#hok-main .story-grid:before{top:0}
+#hok-main .story-grid:after{bottom:0}
+#hok-main .story-band:after{bottom:0}
+
+
+@media(min-width:1920px){#hok-main .hero-top,#hok-main .story-grid,#hok-main .story-band{max-width:1800px;margin-left:auto;margin-right:auto}#hok-main .story-grid:before,#hok-main .story-grid:after,#hok-main .story-band:after{left:calc((1800px - 100vw)/2);right:calc((1800px - 100vw)/2)}}
+@media(max-width:960px){#hok-main .story-grid:before,#hok-main .story-grid:after,#hok-main .story-band:after{left:calc(-1 * var(--pad));right:calc(-1 * var(--pad))}}
+/* Intro: first visit to the current tab. Remove overlay after reveal. */
+
+
+
+
+
+
+@media(prefers-reduced-motion:reduce){#hok-main{scroll-behavior:auto}}
+
+/* EDITORIAL REFINEMENT V3 — full bleed horizontal rhythm and balanced typography */
+#hok-main{--editorial-pad:clamp(20px,3.1vw,68px)}
+#hok-main,#hok-main{overflow-x:clip}
+#hok-main{max-width:none!important;width:100%}
+
+
+
+#hok-main .hero{padding:0!important;width:100%;max-width:none}
+#hok-main .hero-top{box-sizing:border-box;width:100%;max-width:none!important;margin:0!important;padding:clamp(52px,4.5vw,88px) var(--editorial-pad) clamp(48px,4.3vw,84px);min-height:clamp(310px,23vw,490px);display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,22%);align-items:start;gap:30px}
+#hok-main .hero-word{font-size:clamp(118px,17.5vw,370px);line-height:.83;letter-spacing:-.095em;margin:0!important;font-weight:400}
+#hok-main .hero-emblem{margin:8px 0 0!important;display:flex;justify-content:flex-end}
+#hok-main .hero-emblem img{width:clamp(180px,17vw,330px);height:auto}
+#hok-main .story-grid,#hok-main .story-band{width:100%!important;max-width:none!important;margin:0!important;display:grid;grid-template-columns:1.28fr .81fr .83fr 1.22fr;position:relative}
+#hok-main .story-grid{border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+#hok-main .story-grid:before,#hok-main .story-grid:after,#hok-main .story-band:after{display:none!important}
+#hok-main .story-cell{height:clamp(380px,30vw,540px);min-height:0!important;padding:clamp(20px,2.2vw,42px);border-right:1px solid var(--line);border-bottom:0;position:relative}
+#hok-main .story-cell:last-child{border-right:none}
+#hok-main .hero-identity{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+#hok-main .hero-identity small{font-size:clamp(12px,.84vw,15px);line-height:1.25;letter-spacing:-.025em;font-weight:700;margin:0}
+#hok-main .hero-symbol{width:clamp(125px,11vw,220px);max-height:240px;object-fit:contain;align-self:flex-start!important;margin:0 0 0 clamp(0px,.9vw,18px)!important}
+#hok-main .hero-cell-index{font-size:10px;letter-spacing:.075em;color:#7f7f7f}
+#hok-main .hero-copy{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:clamp(27px,3vw,56px)}
+#hok-main .hero-copy p{font-size:clamp(15px,1.42vw,25px)!important;line-height:1.22;letter-spacing:-.045em;margin:0}
+#hok-main .hero-copy .hero-copy-sub{font-size:clamp(13px,1vw,17px)!important;line-height:1.55;color:#555;letter-spacing:-.027em}
+#hok-main .hero-story-link{margin-top:auto;font-size:11px;letter-spacing:.025em;text-decoration:underline;text-underline-offset:4px}
+#hok-main .story-cell.story-photo{height:clamp(380px,30vw,540px);padding:0;overflow:hidden}
+#hok-main .story-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center center}
+#hok-main .photo-story{position:absolute;bottom:clamp(18px,2vw,32px);left:clamp(18px,2vw,32px);background:#f8f8f8e8;padding:9px 12px;font-size:11px;letter-spacing:.04em}
+#hok-main .story-band{border-bottom:1px solid var(--line)!important}
+#hok-main .story-band>div{min-height:94px;padding:21px clamp(20px,2.2vw,42px)!important;display:flex;align-items:flex-end;gap:12px;border-right:1px solid var(--line)}
+#hok-main .story-band>div:last-child{border-right:0}
+#hok-main .story-mark{align-items:flex-start!important;justify-content:flex-end!important}
+#hok-main .story-mark span{line-height:1.5;font-size:11px}
+#hok-main .story-band b{font-size:clamp(19px,1.7vw,29px);font-weight:400;letter-spacing:-.05em}
+#hok-main .story-band em{font-size:11px;font-style:normal;color:#888;margin:0 0 4px}
+#hok-main .feature{width:100%;min-height:clamp(520px,43vw,720px);display:grid;grid-template-columns:1.08fr .92fr;background:#eaeaea}
+#hok-main .feature-copy{padding:clamp(50px,6vw,115px) clamp(24px,5vw,100px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#hok-main .feature .eyebrow{margin:0 0 clamp(24px,2vw,38px);font-size:11px;letter-spacing:.13em;color:#555}
+#hok-main .feature h2{font-size:clamp(54px,6.1vw,118px);line-height:.98;letter-spacing:-.083em;font-weight:400;margin:0 0 clamp(24px,2.8vw,46px)}
+#hok-main .feature p{font-size:clamp(13px,1vw,17px);line-height:1.85;margin:0 0 28px;color:#555}
+#hok-main .feature-notes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 27px}
+#hok-main .feature-notes span{padding:7px 11px;border:1px solid #b8b8b8;font-size:11px;color:#555}
+#hok-main .feature-art{min-height:0!important;background:#1c1c1c;display:flex;align-items:center;justify-content:center}
+#hok-main .feature-art-inner{display:flex;flex-direction:column;align-items:center;gap:35px}
+#hok-main .feature-art-inner .feature-logo{display:block;width:clamp(220px,29vw,500px);max-width:75%;height:auto;filter:invert(1)}
+#hok-main .feature-art-inner span{color:#a0a0a0;font-size:11px;letter-spacing:.2em}
+#hok-main #journal{padding-block:clamp(75px,7vw,130px)}
+#hok-main .journal-card{min-height:220px}
+
+
+
+
+#hok-main .foot-links{margin-bottom:48px;gap:12px 18px}
+
+@media(max-width:1100px){
+#hok-main .hero-top{grid-template-columns:minmax(0,1fr) 210px;min-height:300px}
+#hok-main .hero-word{font-size:17vw}
+#hok-main .story-grid,#hok-main .story-band{grid-template-columns:1fr 1fr}
+#hok-main .story-cell,#hok-main .story-cell.story-photo{height:340px;min-height:0!important;border-bottom:1px solid var(--line)}
+#hok-main .story-cell:nth-child(2){border-right:0}
+#hok-main .story-cell:nth-child(n+3){border-bottom:0}
+#hok-main .story-band>div:nth-child(2){border-right:0}
+#hok-main .story-band>div{min-height:76px}
+#hok-main .feature{grid-template-columns:1fr 1fr}
+#hok-main .feature h2{font-size:clamp(50px,5.8vw,76px)}
+
+
+}
+@media(max-width:700px){
+#hok-main .hero-top{padding:40px var(--editorial-pad) 35px;display:flex;flex-direction:column;gap:22px;min-height:0}
+#hok-main .hero-word{font-size:22vw}
+#hok-main .hero-emblem{margin:0!important;align-self:flex-end}
+#hok-main .hero-emblem img{width:clamp(145px,37vw,220px)}
+#hok-main .story-grid,#hok-main .story-band{grid-template-columns:1fr 1fr}
+#hok-main .story-cell,#hok-main .story-cell.story-photo{height:245px;padding:18px 15px}
+#hok-main .story-cell.story-photo{padding:0}
+#hok-main .hero-identity small{font-size:11px}
+#hok-main .hero-symbol{width:clamp(82px,23vw,135px);margin:0!important}
+#hok-main .hero-cell-index{font-size:9px}
+#hok-main .hero-copy{gap:18px}
+#hok-main .hero-copy p{font-size:clamp(13px,3.25vw,17px)!important}
+#hok-main .hero-copy .hero-copy-sub{font-size:clamp(10px,2.5vw,13px)!important}
+#hok-main .hero-story-link{font-size:10px}
+#hok-main .story-band>div{min-height:60px;padding:12px 14px!important}
+#hok-main .story-band b{font-size:19px}
+#hok-main .feature{grid-template-columns:1fr}
+#hok-main .feature-copy{padding:62px var(--editorial-pad)}
+#hok-main .feature h2{font-size:clamp(49px,11vw,76px)}
+#hok-main .feature-art{min-height:310px!important}
+#hok-main .feature-art-inner .feature-logo{width:290px}
+
+
+
+#hok-main .foot-links{margin-bottom:30px}
+}
+@media(max-width:390px){#hok-main .story-cell,#hok-main .story-cell.story-photo{height:260px}#hok-main .hero-copy p{font-size:12px!important}#hok-main .hero-copy .hero-copy-sub{font-size:10px!important}}
+
+
+/* V4 — edge-to-edge hero and footer, 80% wordmark scale */
+#hok-main{--edge-pad:clamp(18px,2.25vw,48px)}
+#hok-main .hero{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+#hok-main .hero-top{width:100%!important;max-width:none!important;padding:clamp(42px,4vw,72px) var(--edge-pad) clamp(40px,4vw,72px)!important;min-height:clamp(250px,19vw,385px)!important;grid-template-columns:minmax(0,1fr) minmax(170px,23%)!important}
+#hok-main .hero-word{font-size:clamp(95px,14vw,296px)!important;line-height:.88!important;letter-spacing:-.092em!important}
+#hok-main .hero-emblem{align-self:start;margin-top:12px!important}
+#hok-main .hero-emblem img{width:clamp(155px,14.5vw,290px)!important}
+#hok-main .story-grid,#hok-main .story-band{width:100%!important;max-width:none!important;margin:0!important;left:auto!important;right:auto!important;padding:0!important}
+#hok-main .story-grid{grid-template-columns:minmax(0,1.28fr) minmax(0,.81fr) minmax(0,.83fr) minmax(0,1.22fr)!important}
+#hok-main .story-band{grid-template-columns:minmax(0,1.28fr) minmax(0,.81fr) minmax(0,.83fr) minmax(0,1.22fr)!important}
+#hok-main .story-cell{height:clamp(340px,26vw,485px)!important}
+#hok-main .story-cell.story-photo{height:clamp(340px,26vw,485px)!important}
+#hok-main .hero-symbol{align-self:flex-start!important;margin-left:0!important}
+
+
+
+
+
+
+@media(max-width:1100px){
+#hok-main .hero-top{grid-template-columns:minmax(0,1fr) minmax(155px,23%)!important}
+#hok-main .story-grid,#hok-main .story-band{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#hok-main .story-cell,#hok-main .story-cell.story-photo{height:330px!important}
+
+
+}
+@media(max-width:700px){
+#hok-main .hero-top{display:flex!important;flex-direction:column;gap:14px!important;padding:34px var(--edge-pad) 32px!important;min-height:0!important}
+#hok-main .hero-word{font-size:20vw!important}
+#hok-main .hero-emblem{align-self:flex-end;margin:0!important}
+#hok-main .hero-emblem img{width:clamp(145px,37vw,215px)!important}
+#hok-main .story-grid,#hok-main .story-band{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#hok-main .story-cell,#hok-main .story-cell.story-photo{height:255px!important}
+
+
+
+
+
+
+
+}
+
+/* V5 — restrained Heroes scale and mobile editorial composition */
+#hok-main .hero-top{min-height:clamp(205px,16vw,315px)!important;padding-top:clamp(38px,3.6vw,65px)!important;padding-bottom:clamp(38px,3.4vw,64px)!important;align-items:start}
+#hok-main .hero-word{font-size:clamp(64px,9.33vw,197px)!important;line-height:.96!important;letter-spacing:-.083em!important;max-width:100%}
+#hok-main .hero-emblem{margin-top:8px!important}
+#hok-main .hero-emblem img{width:clamp(155px,13vw,260px)!important}
+@media(max-width:1100px){
+#hok-main .hero-top{min-height:clamp(190px,20vw,250px)!important}
+#hok-main .hero-word{font-size:clamp(62px,10vw,120px)!important}
+}
+@media(max-width:960px){
+
+
+
+
+
+
+}
+@media(max-width:700px){
+#hok-main{--edge-pad:clamp(16px,4.3vw,25px)}
+
+
+
+
+#hok-main .hero-top{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end;gap:10px!important;min-height:0!important;padding:48px var(--edge-pad) 33px!important}
+#hok-main .hero-word{font-size:clamp(55px,13.33vw,92px)!important;line-height:.93!important;letter-spacing:-.075em!important}
+#hok-main .hero-emblem{align-self:start!important;margin:5px 0 0!important}
+#hok-main .hero-emblem img{width:clamp(95px,25vw,155px)!important}
+#hok-main .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#hok-main .story-cell.hero-identity{grid-column:1/-1;height:205px!important;display:grid!important;grid-template-columns:minmax(0,1fr) 120px;grid-template-rows:auto 1fr auto;align-items:start;justify-content:stretch;padding:22px var(--edge-pad)!important;border-right:0;border-bottom:1px solid var(--line)}
+#hok-main .hero-identity small{grid-column:1;grid-row:1;font-size:12px!important}
+#hok-main .hero-identity .hero-symbol{grid-column:2;grid-row:1/4;width:115px!important;max-height:150px;justify-self:end;align-self:center!important;margin:0!important}
+#hok-main .hero-cell-index{grid-column:1;grid-row:3}
+#hok-main .story-cell.hero-copy{height:245px!important;min-height:0!important;display:flex!important;flex-direction:column;gap:22px;padding:20px 16px!important;border-bottom:1px solid var(--line)}
+#hok-main .story-cell.hero-copy:nth-child(3){border-right:0}
+#hok-main .hero-copy p{font-size:clamp(14px,3.7vw,20px)!important;line-height:1.23!important;overflow-wrap:break-word}
+#hok-main .hero-copy .hero-copy-sub{font-size:clamp(11px,2.8vw,14px)!important;line-height:1.55!important;overflow-wrap:break-word}
+#hok-main .hero-story-link{font-size:10px;margin-top:auto}
+#hok-main .story-cell.story-photo{grid-column:1/-1;height:clamp(340px,105vw,520px)!important;border-right:0!important;border-bottom:0!important}
+#hok-main .story-photo img{object-position:center 50%}
+#hok-main .story-band{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#hok-main .story-band .story-mark{grid-column:1/-1;border-right:0!important;border-bottom:1px solid var(--line);min-height:59px;align-items:center!important;justify-content:flex-start!important}
+#hok-main .story-band>div{min-height:69px!important;padding:14px var(--edge-pad)!important}
+#hok-main .story-band>div:nth-child(2){border-right:1px solid var(--line)!important}
+#hok-main .story-band>div:nth-child(3){border-right:1px solid var(--line)!important}
+#hok-main .story-band>div:last-child{border-right:0}
+#hok-main .story-band b{font-size:clamp(15px,4.1vw,20px)}
+#hok-main .story-band em{font-size:10px}
+#hok-main .feature{grid-template-columns:1fr!important}
+#hok-main .feature-copy{padding:60px var(--edge-pad)!important}
+#hok-main .feature h2{font-size:clamp(45px,11vw,72px)!important;overflow-wrap:break-word}
+#hok-main .feature-art{min-height:300px!important}
+#hok-main .products{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#hok-main .products .product:last-child{display:block!important}
+
+
+
+}
+@media(max-width:380px){
+#hok-main .hero-top{padding-top:35px!important}
+#hok-main .hero-word{font-size:13vw!important}
+#hok-main .hero-emblem img{width:88px!important}
+#hok-main .story-cell.hero-copy{height:260px!important;padding:17px 12px!important}
+#hok-main .hero-copy p{font-size:13px!important}
+#hok-main .hero-copy .hero-copy-sub{font-size:11px!important}
+#hok-main .story-band>div{padding-inline:12px!important}
+#hok-main .story-band b{font-size:14px}
+}
+
+/* Brand story integration based on the 2026 brand booklet */
+#hok-main .manifesto-section{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 var(--edge-pad);background:#f5f5f5}
+#hok-main .manifesto-index,#hok-main .manifesto-bottom{display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:11px;letter-spacing:.06em;color:#555}
+#hok-main .manifesto-main{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(58px,8vw,140px) 0;display:grid;grid-template-columns:1fr 2fr;gap:36px}
+#hok-main .manifesto-label{font-size:12px;letter-spacing:.1em}
+#hok-main .manifesto-main h2{font-size:clamp(38px,5.8vw,100px);line-height:1.2;letter-spacing:-.073em;font-weight:400;margin:0 0 50px}
+#hok-main .manifesto-main p{font-size:clamp(14px,1.1vw,18px);line-height:1.9;max-width:830px;letter-spacing:-.03em}
+#hok-main .manifesto-main p+p{margin-top:24px;color:#666}
+#hok-main .archive-section .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 20px}
+#hok-main .archive-info{padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+#hok-main .archive-info>span{font-size:11px;letter-spacing:.045em;color:#777}
+#hok-main .archive-info strong{font-size:clamp(18px,1.5vw,27px);font-weight:500}
+#hok-main .archive-info p{font-size:13px;margin:0;color:#555}
+#hok-main .archive-separator{padding:0 4px;color:#aaa}
+#hok-main .archive-pending{width:100%;height:100%;background:#e6e6e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;color:#333}
+#hok-main .archive-pending>span{font-size:clamp(21px,3vw,48px);line-height:1.05;letter-spacing:-.045em}
+#hok-main .archive-pending strong{font-weight:400}
+#hok-main .archive-pending small{font-size:10px;color:#888;letter-spacing:.12em}
+#hok-main .collection-caption{color:#888;font-size:11px;line-height:1.8;margin-top:28px}
+#hok-main .feature h2 .feature-secondary{font-size:.66em;color:#666}
+#hok-main .values-section,#hok-main .projects-section{border-bottom:1px solid var(--line)}
+#hok-main .value-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#hok-main .value-grid article{min-height:300px;padding:24px;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+#hok-main .value-grid article:last-child{border:0}
+#hok-main .value-grid article>span,#hok-main .project-grid article small{font-size:11px;letter-spacing:.05em;color:#777}
+#hok-main .value-grid h3{font-size:clamp(31px,3.2vw,58px);font-weight:400;letter-spacing:-.05em;margin:45px 0 20px}
+#hok-main .value-grid p{font-size:clamp(13px,1vw,17px);line-height:1.8;margin-top:auto}
+#hok-main .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#hok-main .project-grid article{border-top:1px solid #111;padding:23px 6px 65px 0;min-height:250px}
+#hok-main .project-grid h3{font-size:clamp(23px,2.7vw,43px);font-weight:400;letter-spacing:-.06em;margin:24px 0}
+#hok-main .project-grid p,#hok-main .journal-card p{max-width:420px;font-size:14px;line-height:1.85;color:#666}
+@media(max-width:960px){#hok-main .manifesto-main{grid-template-columns:1fr 3fr}#hok-main .value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#hok-main .value-grid article:nth-child(2){border-right:0}#hok-main .value-grid article:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:700px){#hok-main .manifesto-main{grid-template-columns:1fr;gap:28px;padding:70px 0}#hok-main .manifesto-main h2{font-size:clamp(35px,9vw,62px);margin-bottom:30px}#hok-main .manifesto-main p{font-size:14px}#hok-main .manifesto-index,#hok-main .manifesto-bottom{font-size:9px}#hok-main .archive-section .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}#hok-main .archive-info strong{font-size:19px}#hok-main .archive-info>span{font-size:9px}#hok-main .archive-info p{font-size:11px}#hok-main .value-grid article{min-height:220px;padding:18px 12px}#hok-main .value-grid h3{font-size:33px;margin:30px 0 16px}#hok-main .value-grid p{font-size:12px}#hok-main .project-grid{grid-template-columns:1fr}#hok-main .project-grid article{min-height:0;padding-bottom:38px}}
+
+
+/* 2026-11-23 FOCC product and archive grids */
+#hok-main .hok-catalog{max-width:1440px;margin:auto;padding:42px 24px 110px}#hok-main .hok-page-title{text-align:center;font-size:30px;font-weight:500;margin:48px 0 78px}#hok-main .hok-best-title{font-size:28px;font-weight:500;margin:0}#hok-main .hok-sub{color:#888;font-size:12px;margin:4px 0 42px}#hok-main .hok-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}#hok-main .hok-card{min-width:0}#hok-main .hok-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}#hok-main .hok-card h3{font-size:13px;font-weight:500;margin:20px 0 8px}#hok-main .hok-card p{font-size:13px;margin:0}#hok-main .hok-photo{position:relative;overflow:hidden}#hok-main .hok-photo img{transition:transform .4s}#hok-main .hok-card:hover img{transform:scale(1.025)}#hok-main .hok-rank{position:absolute;top:25px;left:25px;font-size:15px;font-style:italic}#hok-main .hok-catalog-bar{display:flex;align-items:center;justify-content:space-between;margin:78px 0 20px;font-size:12px;color:#888}#hok-main .hok-sort{padding:11px 14px;background:#fff;border:1px solid #ddd;color:#222;font:inherit}#hok-main .hok-main-archive{max-width:1440px;margin:0 auto;padding:100px 24px}#hok-main .hok-main-archive .section-head{margin-bottom:42px}#hok-main .hok-main-archive .section-head h2{font-size:29px}#hok-main .hok-main-archive .section-head p{font-size:12px}#hok-main .hok-archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#hok-main .hok-archive-grid a{display:block;aspect-ratio:1;overflow:hidden}#hok-main .hok-archive-grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s}#hok-main .hok-archive-grid a:hover img{transform:scale(1.03)}
+@media(max-width:700px){#hok-main .hok-catalog{padding:25px 16px 65px}#hok-main .hok-page-title{margin:30px 0 55px}#hok-main .hok-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}#hok-main .hok-rank{top:12px;left:12px;font-size:12px}#hok-main .hok-best-title{font-size:23px}#hok-main .hok-catalog-bar{margin-top:55px}#hok-main .hok-main-archive{padding:65px 16px}#hok-main .hok-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* Our Philosophy update — home hero and intro deliberately unchanged */
+#hok-main .values-section{padding:95px var(--pad) 115px}
+#hok-main .philosophy-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin:0 0 37px}
+#hok-main .philosophy-label{display:block;font-size:11px;letter-spacing:.06em;color:#777;margin:0 0 19px}
+#hok-main .philosophy-heading h2{font-size:clamp(27px,2.8vw,42px);font-weight:400;line-height:1.4;letter-spacing:-.06em;margin:0}
+#hok-main .philosophy-heading>p{font-size:13px;color:#777;margin:0 0 5px}
+#hok-main .philosophy-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(25px,4vw,68px);align-items:stretch}
+#hok-main .philosophy-photo{min-height:420px;background:#f1f1f1;overflow:hidden}
+#hok-main .philosophy-photo img{width:100%;height:100%;object-fit:cover}
+#hok-main .philosophy-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px;border-top:1px solid #ddd}
+#hok-main .philosophy-list article{border-bottom:1px solid #ddd;padding:24px 0 29px;min-height:190px}
+#hok-main .philosophy-list h3{font-size:22px;letter-spacing:-.06em;font-weight:500;margin:0 0 14px}
+#hok-main .philosophy-list span{font-size:12px;color:#888;letter-spacing:.015em}
+#hok-main .philosophy-list p{font-size:13px;line-height:1.95;color:#444;max-width:300px;margin:14px 0 0}
+@media(max-width:800px){#hok-main .values-section{padding:70px var(--pad) 85px}#hok-main .philosophy-heading{display:block}#hok-main .philosophy-heading>p{margin-top:16px}#hok-main .philosophy-layout{grid-template-columns:1fr}#hok-main .philosophy-photo{height:310px;min-height:0}#hok-main .philosophy-list article{min-height:170px}}
+@media(max-width:480px){#hok-main .philosophy-list{grid-template-columns:1fr}#hok-main .philosophy-list article{min-height:0}#hok-main .philosophy-photo{height:250px}}
+
+/* 2026-11-23: HOMEPAGE EDITORIAL RESET — restrained typography and updated 9-product collection */
+#hok-main .hok26{width:100%;background:#fafafa;color:#181818;font-family:"DM Sans","Noto Sans KR",sans-serif}
+#hok-main .hok26 *{box-sizing:border-box}
+#hok-main .hok26 h1,#hok-main .hok26 h2,#hok-main .hok26 h3,#hok-main .hok26 p,#hok-main .hok26 figure{margin:0}
+#hok-main .hok26-overline{font-size:11px;letter-spacing:.065em;color:#7b7b7b;font-weight:500;margin-bottom:18px!important}
+#hok-main .hok26-hero,#hok-main .hok26-collection,#hok-main .hok26-story,#hok-main .hok26-philosophy,#hok-main .hok26-beyond{max-width:1440px;margin-inline:auto}
+#hok-main .hok26-hero{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(35px,5vw,90px);align-items:center;padding:clamp(60px,6vw,110px) 32px clamp(65px,7vw,115px)}
+#hok-main .hok26-hero-copy{max-width:555px}#hok-main .hok26-hero h1{font-size:clamp(36px,4vw,62px);font-weight:400;line-height:1.19;letter-spacing:-.075em;max-width:600px;margin-bottom:25px}
+#hok-main .hok26-lead{font-size:clamp(17px,1.55vw,22px);font-weight:400;letter-spacing:-.045em;line-height:1.7;margin-bottom:24px!important}
+#hok-main .hok26-prose{font-size:14px;line-height:2.1;color:#606060;max-width:490px;margin-bottom:35px!important;word-break:keep-all}
+#hok-main .hok26-text-link{display:inline-block;font-size:13px;text-underline-offset:6px;text-decoration:underline}
+#hok-main .hok26-text-link:hover{opacity:.6}
+#hok-main .hok26-hero-image{height:clamp(410px,40vw,610px);overflow:hidden;background:#eee}
+#hok-main .hok26-hero-image img{width:100%;height:100%;object-fit:cover;object-position:center}
+#hok-main .hok26-section-head{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:38px}
+#hok-main .hok26-section-head h2{font-size:clamp(26px,2.8vw,40px);font-weight:400;letter-spacing:-.065em;line-height:1.45}
+#hok-main .hok26-section-head>p{max-width:355px;font-size:13px;line-height:1.85;color:#737373;text-align:right}
+#hok-main .hok26-collection{padding:90px 32px 110px;border-top:1px solid #dedede}
+#hok-main .hok26-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 23px}
+#hok-main .hok26-product{display:block;min-width:0}
+#hok-main .hok26-product-image{width:100%;aspect-ratio:1;overflow:hidden;background:#eee}
+#hok-main .hok26-product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+#hok-main .hok26-product:hover img{transform:scale(1.045)}
+#hok-main .hok26-product-meta{padding-top:13px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#hok-main .hok26-product-meta h3{font-size:15px;font-weight:500;letter-spacing:-.04em}
+#hok-main .hok26-product-meta span{font-size:10px;letter-spacing:.03em;color:#828282}
+#hok-main .hok26-section-end{text-align:center;margin-top:54px}
+#hok-main .hok26-story{padding:105px 32px 115px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(50px,6vw,115px);align-items:center;border-top:1px solid #dedede}
+#hok-main .hok26-story figure{height:clamp(370px,39vw,550px);background:#eee;overflow:hidden}
+#hok-main .hok26-story figure img{width:100%;height:100%;object-fit:cover}
+#hok-main .hok26-story-copy{max-width:570px}
+#hok-main .hok26-story h2{font-size:clamp(29px,3.1vw,44px);font-weight:400;letter-spacing:-.07em;line-height:1.4;margin-bottom:13px}
+#hok-main .hok26-story .hok26-english{font:400 clamp(17px,2vw,27px)/1.5 Georgia,serif;color:#777;margin-bottom:34px}
+#hok-main .hok26-story-copy>p:not(.hok26-overline):not(.hok26-english){font-size:14px;line-height:2.15;color:#555;word-break:keep-all;margin-bottom:19px}
+#hok-main .hok26-story .hok26-text-link{margin-top:15px}
+#hok-main .hok26-philosophy{border-top:1px solid #dedede;padding:100px 32px 110px}
+#hok-main .hok26-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #cfcfcf}
+#hok-main .hok26-values article{padding:24px 22px 20px 0;min-height:195px;border-right:1px solid #ddd}
+#hok-main .hok26-values article:not(:first-child){padding-left:23px}
+#hok-main .hok26-values article:last-child{border-right:0}
+#hok-main .hok26-values h3{font-size:22px;font-weight:500;letter-spacing:-.06em;margin-bottom:12px}
+#hok-main .hok26-values span{font-size:12px;color:#878787}
+#hok-main .hok26-values p{font-size:13px;line-height:1.95;color:#505050;margin-top:19px}
+#hok-main .hok26-beyond{padding:95px 32px 130px;border-top:1px solid #ddd}
+#hok-main .hok26-beyond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+#hok-main .hok26-beyond-grid article{border-top:1px solid #c9c9c9;padding-top:24px}
+#hok-main .hok26-beyond-grid h3{font-size:19px;font-weight:500;letter-spacing:-.045em;margin-bottom:17px}
+#hok-main .hok26-beyond-grid p{font-size:13px;line-height:2;color:#666}
+@media(max-width:900px){
+#hok-main .hok26-hero,#hok-main .hok26-story{grid-template-columns:1fr;gap:35px}
+#hok-main .hok26-hero-image{height:440px}
+#hok-main .hok26-hero-copy{max-width:700px}
+#hok-main .hok26-story figure{height:390px}
+#hok-main .hok26-values{grid-template-columns:repeat(2,1fr)}
+#hok-main .hok26-values article:nth-child(2){border-right:0}#hok-main .hok26-values article:nth-child(-n+2){border-bottom:1px solid #ddd}
+}
+@media(max-width:600px){
+#hok-main .hok26-hero,#hok-main .hok26-story,#hok-main .hok26-collection,#hok-main .hok26-philosophy,#hok-main .hok26-beyond{padding-left:20px;padding-right:20px}
+#hok-main .hok26-hero{padding-top:55px;padding-bottom:70px}#hok-main .hok26-hero h1{font-size:39px}#hok-main .hok26-hero-image{height:340px}
+#hok-main .hok26-section-head{display:block;margin-bottom:28px}#hok-main .hok26-section-head>p{text-align:left;margin-top:14px}
+#hok-main .hok26-collection{padding-top:70px;padding-bottom:80px}
+#hok-main .hok26-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 11px}
+#hok-main .hok26-product-meta{display:block}#hok-main .hok26-product-meta h3{font-size:14px}#hok-main .hok26-product-meta span{display:block;font-size:10px;margin-top:4px}
+#hok-main .hok26-story{padding-top:75px;padding-bottom:85px}#hok-main .hok26-story figure{height:315px}
+#hok-main .hok26-philosophy{padding-top:70px;padding-bottom:80px}#hok-main .hok26-values article{min-height:165px;padding-right:12px}#hok-main .hok26-values article:not(:first-child){padding-left:13px}
+#hok-main .hok26-values h3{font-size:19px}#hok-main .hok26-values p{font-size:12px}
+#hok-main .hok26-beyond{padding-top:70px;padding-bottom:85px}#hok-main .hok26-beyond-grid{grid-template-columns:1fr;gap:30px}
+}
+
+/* Homepage essentials: editorial introduction and nine fragrances only */
+#hok-main .hok26-hero{padding-top:clamp(55px,5vw,90px);padding-bottom:clamp(70px,6vw,105px)}
+#hok-main .hok26-hero h1{font-size:clamp(33px,3.5vw,52px)}
+#hok-main .hok26-hero-image{height:clamp(360px,37vw,565px)}
+#hok-main .hok26-collection{padding-top:clamp(75px,6vw,105px);padding-bottom:clamp(90px,7vw,125px)}
+#hok-main .hok26-section-head h2{font-size:clamp(26px,2.5vw,36px)}
+@media(max-width:600px){#hok-main .hok26-hero{padding-top:50px;padding-bottom:65px}#hok-main .hok26-hero-image{height:310px}#hok-main .hok26-collection{padding-top:65px;padding-bottom:85px}}
+
+
+/* 2026-11-23 mobile audit: safe layout and navigation */
+@media(max-width:700px){
+ #hok-main,#hok-main{max-width:100%;overflow-x:clip}
+ #hok-main{max-width:100%;min-width:0;overflow-x:clip}
+ 
+ 
+ 
+ 
+ #hok-main .mobile-toggle{position:relative;z-index:12;min-width:42px;min-height:42px;justify-self:end;grid-column:2}
+ 
+ 
+ 
+ #hok-main img{max-width:100%}
+}
+@media(max-width:380px){
+ 
+ 
+}
+
+
+/* Preserve the original Heroes editorial hero; refine its phone layout only */
+@media(max-width:700px){
+ #hok-main .hero{max-width:100%;overflow:hidden}
+ #hok-main .hero-top{min-height:0!important;padding:34px 17px 26px!important}
+ #hok-main .hero-word{font-size:clamp(48px,12.4vw,88px)!important;line-height:1!important;overflow-wrap:normal}
+ #hok-main .hero-emblem img{width:clamp(90px,26vw,145px)!important;height:auto}
+ #hok-main .story-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #hok-main .story-cell{min-width:0;overflow:hidden}
+ #hok-main .story-cell.hero-identity,#hok-main .story-cell.hero-copy{height:auto!important;min-height:230px!important;padding:21px 16px!important}
+ #hok-main .story-cell.hero-copy p{font-size:clamp(13px,3.9vw,17px)!important;line-height:1.35}
+ #hok-main .story-cell.hero-copy .hero-copy-sub{font-size:11px!important;line-height:1.75;overflow-wrap:anywhere}
+ #hok-main .story-cell.story-photo{grid-column:1/-1!important;height:clamp(300px,95vw,500px)!important;min-height:0!important;padding:0!important}
+ #hok-main .story-cell.story-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+ #hok-main .story-band{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #hok-main .story-band>div{min-width:0}
+ #hok-main .hok26-collection{padding:65px 16px 85px!important}
+ #hok-main .hok26-section-head{display:block}
+ #hok-main .hok26-section-head>p{text-align:left;margin-top:13px}
+ #hok-main .hok26-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 12px}
+ #hok-main .hok26-product-image{width:100%;aspect-ratio:1}
+ #hok-main .hok26-product-image img{width:100%;height:100%;object-fit:cover}
+ #hok-main .hok26-product-meta{display:block!important;min-width:0}
+ #hok-main .hok26-product-meta h3{font-size:14px}
+ #hok-main .hok26-product-meta span{display:block;margin-top:5px;font-size:10px;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+ #hok-main .story-cell.hero-identity,#hok-main .story-cell.hero-copy{min-height:210px!important;padding:16px 12px!important}
+ #hok-main .story-cell.hero-copy p{font-size:13px!important}
+ #hok-main .hok26-product-grid{gap:22px 10px}
+}
+
+
+/* Navigation updated for six FOCC categories */
+@media(min-width:961px){
+ 
+ 
+ 
+}
+@media(max-width:960px){
+ 
+ 
+ 
+}
+
+/* Ensure six category labels do not collide with the logo on tablets */
+@media(min-width:701px) and (max-width:1160px){
+ 
+ 
+ 
+ 
+ 
+ 
+}
+
+
+#hok-main .hok26-brand-summary{font-size:clamp(12px,1vw,15px);line-height:1.65;text-align:center;margin:28px auto 0;max-width:650px;overflow-wrap:anywhere}#hok-main .story-cell.hero-copy{height:auto!important;min-width:0;overflow-wrap:break-word}#hok-main .hero-copy-sub span[lang=en]{display:block;margin-top:8px}#hok-main .story-band>div:not(.story-mark){align-items:baseline;flex-wrap:wrap;gap:6px}#hok-main .story-band em{margin:0}
+
+
+#hok-main{--hok-shell-width:1440px;--hok-shell-pad:32px}
+
+
+
+
+
+
+
+
+
+@media(max-width:960px){#hok-main{--hok-shell-pad:24px}}
+@media(max-width:600px){#hok-main{--hok-shell-pad:20px}}
+
+
+#hok-main{--hok-shell-width:100%;--hok-shell-pad:clamp(20px,2.25vw,48px)}
+
+
+
+
+
+
+
+
+@media(max-width:960px){#hok-main{--hok-shell-pad:24px}}
+@media(min-width:961px) and (max-width:1160px){}
+@media(max-width:600px){#hok-main{--hok-shell-pad:20px}}
+
+#hok-main .hero-top{padding-inline:var(--hok-shell-pad)!important}#hok-main .hero-emblem{min-width:0;justify-self:end}#hok-main .hero-emblem img{max-width:100%;height:auto}#hok-main .hok26-collection{max-width:none!important;padding-inline:var(--hok-shell-pad)!important}
+#hok-main{width:100%;max-width:none;margin:0;padding:0;font-family:"DM Sans","Noto Sans KR",sans-serif;background:var(--paper);color:var(--ink)}
+#hok-main .hok26-collection .main_product_list{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}#hok-main .hok26-collection .main_title{display:none!important}#hok-main .hok26-collection .ec-base-product{margin:0!important;width:100%!important}#hok-main .hok26-collection .prdList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 23px;width:100%!important;margin:0!important;padding:0!important;list-style:none}#hok-main .hok26-collection .prdList>li{width:100%!important;min-width:0;margin:0!important;padding:0!important;float:none!important}#hok-main .hok26-collection .prdList .thumbnail{margin:0!important;width:100%}#hok-main .hok26-collection .prdList .prdImg>a{display:block;aspect-ratio:1;overflow:hidden;background:#eee}#hok-main .hok26-collection .prdList .prdImg>a>img{width:100%!important;height:100%!important;object-fit:cover;display:block}#hok-main .hok26-collection .prdList .description{padding:13px 0 0!important;margin:0!important;text-align:left!important}#hok-main .hok26-collection .prdList .description .name a span{font-size:15px!important;font-weight:500!important} @media(max-width:700px){#hok-main .hok26-collection .prdList{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
+</style>
+<div id="hok-main">
 <section class="hero" aria-label="브랜드 소개">
   <div class="hero-top">
     <h1 class="hero-word">Heroes</h1>
@@ -20,11 +551,11 @@
     <div class="story-cell hero-copy">
       <p>Stories to remember.<br>Scents to wear.</p>
       <p class="hero-copy-sub">한국의 인물과 장소, 시대와 문화에 담긴 이야기.<br>한국인 창작자의 감각으로 기억해야 할 순간을 향에 담습니다.</p>
-      <a class="hero-story-link" href="/shopinfo/hok-about.html">DISCOVER OUR STORY</a>
+      <a class="hero-story-link" href="/shopinfo/company.html">DISCOVER OUR STORY</a>
     </div>
     <div class="story-cell story-photo">
       <img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261123-035639-0951be49-faec-4055-b0e1-384f761c8f11-0b4db38e.webp" alt="HEROES OF KOREA 향수와 함께한 브랜드 캠페인" fetchpriority="high">
-      <a href="/shopinfo/hok-about.html" class="photo-story">OUR STORY </a>
+      <a href="/shopinfo/company.html" class="photo-story">OUR STORY </a>
     </div>
   </div>
   <div class="story-band">
@@ -36,17 +567,20 @@
 </section>
 <section class="hok26-collection" id="collection" aria-labelledby="hok26-collection-title">
  <div class="hok26-section-head"><div><p class="hok26-overline">THE FRAGRANCE COLLECTION</p><h2 id="hok26-collection-title">향으로 만나는 아홉 명의 인물.</h2></div><p>Every scent holds a story.<br>모든 향에는 하나의 이야기가 담겨 있습니다.</p></div>
- <div class="hok26-product-grid"><a class="hok26-product" href="/category/%ED%96%A5%EC%88%98/45/" data-hok-product-id="kim-gu" aria-label="김구 향수 상세보기"><div class="hok26-product-image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261124-011159-image-6b4c7f68.webp" alt="김구 오드퍼퓸 50 mL" loading="lazy"></div><div class="hok26-product-meta"><h3>김구</h3><span>EAU DE PARFUM · 50 mL</span></div></a>
-<a class="hok26-product" href="/category/%ED%96%A5%EC%88%98/45/" data-hok-product-id="kim-hongdo" aria-label="김홍도 향수 상세보기"><div class="hok26-product-image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261122-232608-image-e85ebb1f.webp" alt="김홍도 오드퍼퓸 50 mL" loading="lazy"></div><div class="hok26-product-meta"><h3>김홍도</h3><span>EAU DE PARFUM · 50 mL</span></div></a>
-<a class="hok26-product" href="/category/%ED%96%A5%EC%88%98/45/" data-hok-product-id="sejong" aria-label="세종대왕 향수 상세보기"><div class="hok26-product-image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261122-232608-image-e85c14ec.webp" alt="세종대왕 오드퍼퓸 50 mL" loading="lazy"></div><div class="hok26-product-meta"><h3>세종대왕</h3><span>EAU DE PARFUM · 50 mL</span></div></a>
-<a class="hok26-product" href="/category/%ED%96%A5%EC%88%98/45/" data-hok-product-id="shin-saimdang" aria-label="신사임당 향수 상세보기"><div class="hok26-product-image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261122-232609-image-103f25da.webp" alt="신사임당 오드퍼퓸 50 mL" loading="lazy"></div><div class="hok26-product-meta"><h3>신사임당</h3><span>EAU DE PARFUM · 50 mL</span></div></a>
-<a class="hok26-product" href="/category/%ED%96%A5%EC%88%98/45/" data-hok-product-id="yi-sunsin" aria-label="이순신 향수 상세보기"><div class="hok26-product-image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261122-232609-image-337e3afc.webp" alt="이순신 오드퍼퓸 50 mL" loading="lazy"></div><div class="hok26-product-meta"><h3>이순신</h3><span>EAU DE PARFUM · 50 mL</span></div></a>
-<a class="hok26-product" href="/category/%ED%96%A5%EC%88%98/45/" data-hok-product-id="jang-bogo" aria-label="장보고 향수 상세보기"><div class="hok26-product-image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261122-232609-image-9c29409e.webp" alt="장보고 오드퍼퓸 50 mL" loading="lazy"></div><div class="hok26-product-meta"><h3>장보고</h3><span>EAU DE PARFUM · 50 mL</span></div></a>
-<a class="hok26-product" href="/category/%ED%96%A5%EC%88%98/45/" data-hok-product-id="jeongjo" aria-label="정조대왕 향수 상세보기"><div class="hok26-product-image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261122-232609-image-bd940268.webp" alt="정조대왕 오드퍼퓸 50 mL" loading="lazy"></div><div class="hok26-product-meta"><h3>정조대왕</h3><span>EAU DE PARFUM · 50 mL</span></div></a>
-<a class="hok26-product" href="/category/%ED%96%A5%EC%88%98/45/" data-hok-product-id="heo-nanseolheon" aria-label="허난설헌 향수 상세보기"><div class="hok26-product-image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261122-232610-image-d2e03b47.webp" alt="허난설헌 오드퍼퓸 50 mL" loading="lazy"></div><div class="hok26-product-meta"><h3>허난설헌</h3><span>EAU DE PARFUM · 50 mL</span></div></a>
-<a class="hok26-product" href="/category/%ED%96%A5%EC%88%98/45/" data-hok-product-id="heo-jun" aria-label="허준 향수 상세보기"><div class="hok26-product-image"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261122-232610-image-109f2355.webp" alt="허준 오드퍼퓸 50 mL" loading="lazy"></div><div class="hok26-product-meta"><h3>허준</h3><span>EAU DE PARFUM · 50 mL</span></div></a></div>
+ <section class="section main_product_list" data-ez-module="product-list/1" data-ez-layout="grid3 list_gallery" data-ez="contents-0opqr22-1">
+<ez-prop data-version="1.0.0" type="layout"><ez-var data-prop="layout" data-namespace="ez.module.product-list.layout" data-type="array">
+<ez-item data-id="grid3" data-name="일반3단형(PC 3열/MOBILE 1열)"></ez-item><ez-item data-id="grid4" data-name="일반4단형(PC 4열/MOBILE 2열)"></ez-item><ez-item data-id="grid5" data-name="일반5단형(PC 5열/MOBILE 2열)"></ez-item><ez-item data-id="grid3 list_gallery" data-name="이미지강조3단형(PC 3열/MOBILE 1열)"></ez-item><ez-item data-id="grid4 list_gallery" data-name="이미지강조4단형(PC 4열/MOBILE 2열)"></ez-item><ez-item data-id="grid5 list_gallery" data-name="이미지강조5단형(PC 5열/MOBILE 2열)"></ez-item></ez-var></ez-prop>
+<div class="main_title ez-align-center" data-ez-role="ez-align" data-ez-align="center"><div class="main_title_txt01" data-ez-role="title">Archived in scent</div><div class="main_title_txt02" data-ez-role="subtitle">향으로 남긴 기록</div></div>
+<div data-ez-holder="product_listmain"><div module="product_listmain_1" class="ec-base-product"><!--
+$count = 6
+$basket_result = /product/add_basket.html
+$basket_option = /product/basket_option.html
+$moreview = no
+$cache = yes
+--><ul class="prdList grid3 list_gallery" data-ez-role="layout ez-discount-tag"><!--@import(/product/list_product.html)--></ul></div><div module="product_listmore_1" class="more"><a href="#none" onclick="{$more_action}" class="btnMore">More +</a></div></div></section>
  <div class="hok26-brand-summary" lang="en">Inspired by the people, places, history and culture of Korea.<br>Reimagined by Korean creators.<br>Preserved in scent.</div>
  <div class="hok26-section-end"><a class="hok26-text-link" href="/category/%ED%96%A5%EC%88%98/45/">전체 컬렉션 보기</a></div>
 </section>
-</main>
 </div>
+<!--@define(cmc_log)-->
+<!--#ez="1/4"-->
