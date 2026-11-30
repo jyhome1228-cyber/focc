@@ -445,6 +445,25 @@ main .projects-section .section-head h2{font-size:clamp(23.8px,2.45vw,36.4px)!im
 main .project-grid h3{font-size:clamp(16.8px,1.505vw,25.2px)!important}
 @media(max-width:700px){main .subpage-hero h1{font-size:clamp(21px,5.95vw,28px)!important}main .project-grid h3{font-size:clamp(14.7px,4.2vw,20.3px)!important}}
 </style>
+<style id="hok-global-editorial-layout">
+main.hok-global-editorial{box-sizing:border-box;width:100%;max-width:1440px;margin:0 auto;padding:0 32px}
+main.hok-global-editorial .subpage-hero{padding:clamp(48px,5vw,72px) 0 clamp(38px,4vw,56px);margin:0;width:100%;max-width:none;border-bottom:1px solid var(--line)}
+main.hok-global-editorial .subpage-hero h1{margin:16px 0 18px}
+main.hok-global-editorial .subpage-hero p{max-width:760px;line-height:1.8}
+main.hok-global-editorial .projects-section{width:100%;max-width:none;margin:0;padding:48px 0 76px;border-bottom:0}
+main.hok-global-editorial .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:baseline;gap:12px 24px;text-align:left;margin:0 0 32px;padding:0}
+main.hok-global-editorial .section-head h2{font-size:clamp(23px,2.1vw,34px)!important;line-height:1.25;margin:0;letter-spacing:-.045em}
+main.hok-global-editorial .section-head p{margin:0;text-align:right;font-size:13px;line-height:1.6}
+main.hok-global-editorial .project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+main.hok-global-editorial .project-grid article{display:grid;grid-template-rows:auto minmax(66px,auto) auto 1fr;align-content:start;min-width:0;min-height:0;padding:20px 0 0;border-top:1px solid #222}
+main.hok-global-editorial .project-grid article small{font-size:11px;line-height:1.5;color:#777}
+main.hok-global-editorial .project-grid h3{font-size:clamp(19px,1.7vw,25px)!important;line-height:1.3;letter-spacing:-.04em;min-height:0;margin:16px 0 20px;text-wrap:balance}
+main.hok-global-editorial .project-grid article p{max-width:none;margin:0;font-size:14px;line-height:1.85;color:#444;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+main.hok-global-editorial .project-grid article p[lang=en]{margin:18px 0 0;font-size:13px;line-height:1.8;word-break:normal;color:#666}
+@supports(grid-template-rows:subgrid){@media(min-width:901px){main.hok-global-editorial .project-grid{row-gap:0}main.hok-global-editorial .project-grid article{grid-row:span 4;grid-template-rows:subgrid}}}
+@media(max-width:900px){main.hok-global-editorial{padding-inline:24px}main.hok-global-editorial .project-grid{grid-template-columns:1fr;gap:30px}main.hok-global-editorial .project-grid article{display:block}main.hok-global-editorial .project-grid h3{margin:14px 0;font-size:23px!important}main.hok-global-editorial .project-grid article p{max-width:760px}}
+@media(max-width:600px){main.hok-global-editorial{padding-inline:20px}main.hok-global-editorial .subpage-hero{padding:42px 0 36px}main.hok-global-editorial .projects-section{padding:36px 0 55px}main.hok-global-editorial .section-head{display:block;margin-bottom:25px}main.hok-global-editorial .section-head p{text-align:left;margin-top:9px}main.hok-global-editorial .project-grid h3{font-size:21px!important}}
+</style>
 </head>
 <body><div class="wrap">
 <header class="header" id="top">
@@ -452,13 +471,13 @@ main .project-grid h3{font-size:clamp(16.8px,1.505vw,25.2px)!important}
 <div class="nav-row header-main"><a href="index.html" class="header-logo" aria-label="Heroes of Korea 홈"><img src="assets/heroes-of-korea-logo.svg" alt="HEROES of KOREA"></a><button class="mobile-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav class="nav" aria-label="주 메뉴"><a href="perfume.html">Beauty &amp; Fragrance</a><a href="about.html">About Us</a><a href="global.html" aria-current="page">Global</a></nav><div class="utility"><a href="#footer" aria-label="회원"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.2"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a><a href="perfume.html" aria-label="장바구니"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a><a href="perfume.html" aria-label="검색"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a></div>
 <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴"><a href="perfume.html">Beauty &amp; Fragrance</a><a href="about.html">About Us</a><a href="global.html" aria-current="page">Global</a></nav></div>
 </header>
-<main>
+<main class="hok-global-editorial">
 <section class="subpage-hero"><span class="subpage-label">HEROES OF KOREA · GLOBAL PRESENCE</span><h1>Across Borders.</h1><p>한국에서 시작된 향의 이야기는 국경을 넘어 세계로 이어집니다.</p><p lang="en">From Korea to the world, our stories travel through scent.</p></section>
-<section class="projects-section section" id="projects"><div class="section-head"><span class="dash"></span><h2>Beyond Fragrance</h2><p>향으로 확장하는 기록의 방식</p></div>
+<section class="projects-section section" id="projects"><div class="section-head"><h2>Beyond Fragrance</h2><p>향으로 확장하는 기록의 방식</p></div>
 <div class="project-grid">
 <article><small>SCENT DEVELOPMENT</small><h3>Custom Fragrance &amp;<br>Brand Collaborations</h3><p>기업과 기관, 공간에 담긴 고유한 이야기와 정체성을 향으로 구현합니다. 맞춤형 향 개발부터 제품 제작까지, 향을 통한 새로운 브랜드 경험을 제안합니다.</p><p lang="en">We translate the unique identities of brands, institutions and destinations into bespoke fragrances, from scent development to product creation.</p></article>
 <article id="academy"><small>SCENT EXPERIENCES</small><h3>Fragrance &amp; Diffuser<br>Workshops</h3><p>향을 이해하고 자신만의 향을 완성하는 체험 프로그램입니다. 기업, 기관 및 단체를 위한 맞춤형 조향 클래스를 운영합니다.</p><p lang="en">Discover the art of scent through hands-on fragrance workshops designed for companies, institutions and groups.</p></article>
-<article id="global"><small>GLOBAL PRESENCE</small><h3>Pop-ups &amp;<br>Exhibitions</h3><p>세계 여러 도시에서 팝업스토어와 전시를 통해 한국의 이야기를 향으로 전하고 있습니다.</p><p lang="en">Through pop-ups and exhibitions around the world, we share the stories and culture of Korea through fragrance.</p></article>
+<article id="global"><small>GLOBAL PRESENCE</small><h3>Pop-ups &amp; Exhibitions</h3><p>세계 여러 도시에서 팝업스토어와 전시를 통해 한국의 이야기를 향으로 전하고 있습니다.</p><p lang="en">Through pop-ups and exhibitions around the world, we share the stories and culture of Korea through fragrance.</p></article>
 </div></section></main>
 <footer class="footer" id="footer"><div class="footer-wrap"><div class="footer-business"><a class="footer-brand" href="index.html" aria-label="Heroes of Korea 홈"><img src="assets/heroes-of-korea-logo.svg" alt="HEROES of KOREA"></a><h4>사업자 정보</h4><p>상호: 주식회사 에프오씨씨　대표자: 김덕영<br>사업장 주소 22009 인천 연수구 인천타워대로 185 송도 센트럴비즈 한라 제812호<br>대표 전화 01027887263　사업자등록번호 161-87-02570<br>통신판매업신고번호 2024-서울중구-2038<br>개인정보보호책임자: 주식회사 에프오씨씨</p></div><div><div class="foot-links"><a href="about.html">회사소개</a><span aria-disabled="true">이용약관</span><span aria-disabled="true">개인정보처리방침</span><span aria-disabled="true">이용안내</span><span aria-disabled="true">자주 묻는 질문(FAQ)</span></div><h4>고객센터 정보</h4><p>상담 및 주문 문의　010-9551-7263<br>고객 문의 이메일<br><a href="mailto:ceo@focc.company">ceo@focc.company</a></p><h4>고객센터 운영시간</h4><p>11:00 ~ 18:00 점심시간 12:00 ~ 13:00</p></div><div><h4>결제 정보</h4><p>무통장 입금 계좌<br></p></div><div><h4>SNS</h4><p>Instagram<br>YouTube</p></div></div><div class="copyright">Copyright © Heroes of Korea. All Rights Reserved. Hosting by Cafe24 Corp.</div></footer>
 </div><script>(function(){const t=document.getElementById('menu-toggle'),n=document.getElementById('mobile-nav');if(!t||!n)return;t.addEventListener('click',()=>{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));t.textContent=o?'×':'☰'});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰'}))})();</script></body></html>
