@@ -36,6 +36,7 @@
 #footer.focc-footer #right_quick{position:fixed}
 @media(max-width:960px){#footer.focc-footer .inner_t{grid-template-columns:1fr;gap:42px}#footer.focc-footer .info_right{grid-template-columns:1fr}#footer.focc-footer .wrap_cs{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){#footer.focc-footer{padding:48px 0 85px}#footer.focc-footer>.inner{padding:0 20px!important}#footer.focc-footer .bt_logo{margin-bottom:25px!important}#footer.focc-footer .bt_logo img{width:155px!important}#footer.focc-footer .inner_t{gap:32px}#footer.focc-footer .info_right{gap:26px}#footer.focc-footer .wrap_cs{grid-template-columns:1fr;gap:22px}#footer.focc-footer .bt_util ul{gap:10px 16px}#footer.focc-footer .bt_info_list [data-ez-role="field"]{min-width:90px}#footer.focc-footer .inner_b{margin-top:38px!important;display:block!important}}
+@media(min-width:601px) and (max-width:960px){#footer.focc-footer>.inner{padding:0 24px!important}}
 </style>
 
 <!-- Mobile bottom navigation: Cafe24 functionality preserved -->
@@ -65,14 +66,14 @@
           <a href="/"><img src="https://jyhome1228-cyber.github.io/focc/assets/heroes-of-korea-logo.svg" alt="HEROES OF KOREA"></a>
         </div>
         <div class="bt_info" data-ez-group="info">
-          <div class="bt_title" data-ez-role="title">COMPANY</div>
+          <div class="bt_title" data-ez-role="title">사업자 정보</div>
           <div class="bt_info_list" data-ez-role="list">
-            <div data-ez-item="company_name"><span data-ez-role="field">상호명</span> <span data-ez-role="value">{$company_name}</span></div>
-            <div data-ez-item="president_name"><span data-ez-role="field">대표자명</span> <span data-ez-role="value">{$president_name}</span></div>
+            <div data-ez-item="company_name"><span data-ez-role="field">상호</span> <span data-ez-role="value">{$company_name}</span></div>
+            <div data-ez-item="president_name"><span data-ez-role="field">대표자</span> <span data-ez-role="value">{$president_name}</span></div>
             <div data-ez-item="address"><span data-ez-role="field">사업장 주소</span> <span data-ez-role="value">{$mall_zipcode} {$mall_addr1} {$mall_addr2}</span></div>
             <div data-ez-item="phone"><span data-ez-role="field">대표 전화</span> <span data-ez-role="value">{$phone}</span></div>
-            <div data-ez-item="company_regno"><span data-ez-role="field">사업자 등록번호</span> <span data-ez-role="value">{$company_regno}</span></div>
-            <div data-ez-item="network_regno"><span data-ez-role="field">통신판매업 신고번호</span> <span data-ez-role="value">{$network_regno} {$biz_no_link}</span></div>
+            <div data-ez-item="company_regno"><span data-ez-role="field">사업자등록번호</span> <span data-ez-role="value">{$company_regno}</span></div>
+            <div data-ez-item="network_regno"><span data-ez-role="field">통신판매업신고번호</span> <span data-ez-role="value">{$network_regno} {$biz_no_link}</span></div>
             <div data-ez-item="cpo_name"><span data-ez-role="field">개인정보보호책임자</span> <span data-ez-role="value">{$cpo_name}</span></div>
           </div>
         </div>
@@ -85,21 +86,21 @@
             <li data-ez-item="agreement"><a href="/member/mall_agreement.html">이용약관</a></li>
             <li data-ez-item="privacy"><a href="/member/privacy.html"><strong>개인정보처리방침</strong></a></li>
             <li data-ez-item="guide"><a href="/shopinfo/guide.html">이용안내</a></li>
-            <li data-ez-item="faq"><a href="/board/board/3">자주묻는질문(FAQ)</a></li>
+            <li data-ez-item="faq"><a href="/board/board/3">자주 묻는 질문(FAQ)</a></li>
           </ul>
         </div>
         <div class="wrap_cs">
           <div class="cs_center_txt" data-ez-group="cs" module="Layout_Info">
             <div class="bt_title" data-ez-role="title">CUSTOMER SERVICE</div>
             <div data-ez-role="list">
-              <div class="bt_tel" data-ez-item="phone"><strong>상담/주문전화</strong><span data-ez-role="value">{$phone}</span></div>
-              <div class="bt_mail" data-ez-item="email"><strong>상담/주문 이메일</strong><span data-ez-role="value">{$inquiry_email}</span></div>
-              <div class="bt_time" data-ez-item="runtime"><strong>CS운영시간</strong><span data-ez-role="value">{$runtime}</span></div>
+              <div class="bt_tel" data-ez-item="phone"><strong>상담 및 주문 문의</strong><span data-ez-role="value">{$phone}</span></div>
+              <div class="bt_mail" data-ez-item="email"><strong>고객 문의 이메일</strong><span data-ez-role="value">{$inquiry_email}</span></div>
+              <div class="bt_time" data-ez-item="runtime"><strong>고객센터 운영시간</strong><span data-ez-role="value">{$runtime}</span></div>
             </div>
           </div>
           <div class="bank_txt" data-ez-group="bank">
             <div class="bt_title" data-ez-role="title">PAYMENT INFORMATION</div>
-            <div class="bt_title_sub"><strong>무통장 계좌정보</strong></div>
+            <div class="bt_title_sub"><strong>무통장 입금 계좌</strong></div>
             <div data-ez-role="list"><div data-ez-role="item"><span data-ez-role="bank_name"></span> <span data-ez-role="account_number"></span> <span data-ez-role="account_name"></span></div></div>
           </div>
           <div class="sns_txt" data-ez-group="sns" data-ez-role="list">
